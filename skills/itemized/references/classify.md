@@ -26,6 +26,11 @@ money was clearly charged, call it a receipt even if the email calls itself a "c
 - Account-only events: password resets, 2FA, policy updates, free trials starting with no charge.
 - Quotes, estimates, appointment reminders and unpaid invoices.
 
+## Triage from search results (before opening an email)
+Skip without opening only when the subject, sender or preview clearly says it's one of the
+"not a receipt" kinds above (shipped, delivered, refund, canceled, newsletter, "deals", "buy again").
+Open it when it mentions an order, payment, receipt or amount, or when you can't tell.
+
 ## Merchant
 Take it from the header/footer branding or the lines nearest the order number and totals.
 Ignore brands that appear only in marketing blocks. Forwarded emails: use the original sender.

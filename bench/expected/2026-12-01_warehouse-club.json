@@ -1,0 +1,12 @@
+{
+ "purchase_date": "2026-12-01",
+ "total": 43.45,
+ "subtotal": 41.47,
+ "tax": 1.98,
+ "tip": null,
+ "line_totals": [
+  8.99,
+  10.49,
+  21.99
+ ]
+}

@@ -27,6 +27,21 @@ know-how is now free.
 
 See the difference for yourself: [plain chat vs. Itemized](examples/side-by-side.md).
 
+## Accurate first, then light on tokens
+
+- **Reads each receipt once.** Small scripts check the math, name and file each receipt, skip
+  duplicates and append to the spreadsheets, so the assistant never re-reads or rewrites them.
+- **Opens only real receipts.** Emails are sorted from their subject, sender and preview first;
+  anything unclear still gets opened, because a missed purchase costs more than one email.
+- **Reads text, not pictures of text.** PDF receipts with a text layer and saved emails are turned into
+  clean text (a marketing-heavy order email in the benchmark drops by about 70%). Photos are cropped to the
+  receipt, and very long receipts are split into overlapping parts so small print stays legible.
+- **Checks itself.** Items must add up to the subtotal, and the subtotal plus tax and tip to the total.
+  Anything that doesn't is flagged for a second look instead of logged silently.
+- **Measure it yourself:** [`bench/`](bench/) compares accuracy and tokens per receipt against a plain prompt.
+
+Receipt extraction doesn't need the largest model; try a faster one and compare with the benchmark.
+
 ## Install
 
 **Claude app (web or desktop), any plan including Free:**
@@ -78,9 +93,10 @@ A complete made-up example lives in [`examples/sample-folder/`](examples/sample-
 skills/itemized/
   SKILL.md                 the main instructions
   references/              receipt classification and extraction rules, charge matching, report, basket check
-  scripts/                 match.py and report.py (Python standard library only)
+  scripts/                 log.py, prep.py, match.py, report.py
   template/                empty folder layout
 examples/                  sample folder, sample bank export, side-by-side comparison
+bench/                     accuracy and token benchmark
 .claude-plugin/            plugin and marketplace manifest for Claude Code / Cowork
 dist/itemized.zip          ready-to-upload skill
 ```
