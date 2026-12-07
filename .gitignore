@@ -6,3 +6,4 @@ Itemized/
 receipts/
 !skills/itemize-receipts/template/receipts/
 !examples/sample-folder/receipts/
+!dist/*.zip

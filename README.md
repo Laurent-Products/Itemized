@@ -19,8 +19,8 @@ No accounts, no servers, no subscriptions. Your data stays wherever you choose t
 ## Install
 
 **Claude app (web or desktop):**
-1. Download `itemize-receipts.zip` (and `basket-check.zip` if you want price checks) from the
-   [latest release](https://github.com/Laurent-Products/itemized/releases/latest).
+1. Download [`itemize-receipts.zip`](https://github.com/Laurent-Products/Itemized/raw/main/dist/itemize-receipts.zip)
+   (and [`basket-check.zip`](https://github.com/Laurent-Products/Itemized/raw/main/dist/basket-check.zip) if you want price checks).
 2. Upload each ZIP in Claude's Skills settings.
 3. Connect Gmail (and optionally Google Drive) in Claude's connectors.
 4. Ask: **"Itemize my receipts from the last 90 days."**
@@ -61,6 +61,7 @@ skills/
   basket-check/       SKILL.md
 examples/sample-folder/  made-up receipts showing what the output looks like
 .claude-plugin/          plugin and marketplace manifest for Claude Code / Cowork
+dist/                    ready-to-upload skill ZIPs
 ```
 
 ## Contributing
