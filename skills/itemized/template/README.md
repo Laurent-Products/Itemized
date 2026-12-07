@@ -9,3 +9,6 @@ This folder is yours. Claude fills it in; you can open everything with any sprea
 - `corrections.csv` — fixes you've made, so future receipts are read correctly.
 - `to-do.md` — anything missing detail, with the one step that would complete it.
 - `itemized.json` — settings (where this folder lives, last sync date, your ZIP for price checks).
+- `report.html` — "What you actually buy": open it in any browser.
+- `matches.csv`, `unmatched-charges.csv` — receipts tied to your bank or card charges, and charges with no receipt yet.
+- `imports/` — bank or budgeting exports, and Amazon order history files.

@@ -1,4 +1,8 @@
 receipt_id,line_no,raw_name,item_name,product_type,brand,category,qty,unit_price,line_total,size_amount,size_unit,pack_count,unit,money_type,tier,bucket,corrected
+2026-10-12_corner-grocery_19-02,1,GV WHOLE MILK 1GAL,Great Value Whole Milk,Milk,Great Value,Groceries,1,3.29,3.29,1,gal,1,each,spending,absolute_need,,
+2026-10-12_corner-grocery_19-02,2,BANANAS 2.10 LB @ 0.54/LB,Bananas,Bananas,,Groceries,2.10,0.54,1.13,,,1,lb,spending,absolute_need,,
+2026-10-12_corner-grocery_19-02,3,CHOBANI YOG 4/5.3OZ,Chobani Yogurt,Yogurt,Chobani,Groceries,1,4.99,4.99,5.3,oz,4,each,spending,absolute_need,,
+2026-10-12_corner-grocery_19-02,4,KS ORG EGGS 24CT,Kirkland Organic Eggs,Eggs,Kirkland,Groceries,1,8.39,8.39,24,ct,1,each,spending,absolute_need,,
 2026-11-02_corner-grocery_23-79,1,GV WHOLE MILK 1GAL,Great Value Whole Milk,Milk,Great Value,Groceries,1,3.48,3.48,1,gal,1,each,spending,absolute_need,,
 2026-11-02_corner-grocery_23-79,2,BANANAS 2.31 LB @ 0.58/LB,Bananas,Bananas,,Groceries,2.31,0.58,1.34,,,1,lb,spending,absolute_need,,
 2026-11-02_corner-grocery_23-79,3,CHOBANI YOG 4/5.3OZ,Chobani Yogurt,Yogurt,Chobani,Groceries,1,5.49,5.49,5.3,oz,4,each,spending,absolute_need,,

@@ -8,8 +8,8 @@
     {
       "name": "itemized",
       "source": "./",
-      "description": "Find receipts, extract every line item into receipts.csv and line_items.csv, and compare your usual basket across stores.",
-      "version": "0.1.0",
+      "description": "Turn receipts into an item-by-item spending record you own, match them to bank charges, track your prices over time, and compare your basket across stores.",
+      "version": "0.2.0",
       "license": "MIT",
       "keywords": ["receipts", "budgeting", "personal-finance", "spending"]
     }

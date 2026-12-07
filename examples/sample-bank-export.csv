@@ -1,0 +1,10 @@
+Date,Name,Amount,Category,Account Name
+2026-10-13,CORNER GROCERY #114,19.02,Groceries,Sample Checking
+2026-10-15,SHELL OIL 5741,38.60,Gas,Sample Credit Card
+2026-10-20,Paycheck,-2400.00,Income,Sample Checking
+2026-11-03,CORNER GROCERY #114,23.79,Groceries,Sample Checking
+2026-11-05,AMAZON MKTPL*AB12CD,26.18,Shopping,Sample Credit Card
+2026-11-06,AMAZON MKTPL*EF34GH,14.99,Shopping,Sample Credit Card
+2026-11-07,TST* NOODLE HOUSE,36.20,Restaurants,Sample Credit Card
+2026-11-08,CREDIT CARD PAYMENT,500.00,Transfer,Sample Checking
+2026-11-09,NETFLIX.COM,15.49,Subscriptions,Sample Credit Card

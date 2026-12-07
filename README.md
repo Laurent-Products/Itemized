@@ -1,29 +1,40 @@
 # Itemized
 
-**See what you actually buy — item by item — using the AI assistant you already have.**
+**Your bank knows where you shopped. Itemized knows what you bought.**
 
-Itemized started as a standalone receipt-parsing app. As assistants like Claude gained access
-to email, files and the web, the app became unnecessary: the valuable part was never the
-servers, it was the know-how for reading receipts well. So that know-how is now free and open.
+Itemized is a free, open-source skill that teaches your AI assistant to turn receipts into an
+item-by-item record of your spending, saved in a folder you own. No app, no account, no server,
+no subscription.
 
-Itemized is a set of [Agent Skills](https://agentskills.io) for Claude and other assistants that:
+It started as a paid receipt app. As assistants like Claude learned to read email and files, the
+app stopped being necessary: the valuable part was the know-how for reading receipts well. That
+know-how is now free.
 
-1. **Find your receipts** in Gmail (or photos you share), skipping shipping notices, refunds and marketing.
-2. **Extract every line item** — price, quantity, brand, package size and category.
-3. **File them in a folder you own** — Google Drive or a folder on your computer — with each
-   receipt named `date_store_total` and logged in `receipts.csv` and `line_items.csv`.
-4. **Check your basket** — compare what you pay for your most-bought items with other stores near you.
+![Sample "What you actually buy" report](docs/sample-report.png)
 
-No accounts, no servers, no subscriptions. Your data stays wherever you choose to put it.
+## What it does
+
+1. **Finds your receipts** in Gmail (or photos and PDFs you share), skipping shipping notices, refunds and promos.
+2. **Extracts every line item:** price, quantity, brand, package size, category, and needs vs. wants.
+   It checks the math on every receipt and flags anything that doesn't add up.
+3. **Files it all in your folder** (Google Drive or your computer): each receipt named `date_store_total`,
+   logged in `receipts.csv` and `line_items.csv`. Runs again without duplicates, and learns from your corrections.
+4. **Shows you what you actually buy:** a one-page report with your top items, needs vs. wants, and
+   **your prices over time** ("yogurt went from $4.99 to $5.49").
+5. **Matches receipts to your bank charges:** from Monarch's connector or any bank, card or
+   Rocket Money export. You see which charge each receipt belongs to, and which charges have no receipt.
+6. **Checks your basket:** compares what you pay for your most-bought items with other stores near you.
+
+See the difference for yourself: [plain chat vs. Itemized](examples/side-by-side.md).
 
 ## Install
 
-**Claude app (web or desktop):**
-1. Download [`itemize-receipts.zip`](https://github.com/Laurent-Products/Itemized/raw/main/dist/itemize-receipts.zip)
-   (and [`basket-check.zip`](https://github.com/Laurent-Products/Itemized/raw/main/dist/basket-check.zip) if you want price checks).
+**Claude app (web or desktop), any plan including Free:**
+1. Download [`itemized.zip`](https://github.com/Laurent-Products/Itemized/raw/main/dist/itemized.zip).
 2. In Claude, turn on Settings → Capabilities → "Code execution and file creation", then go to
-   Customize → Skills → + → Upload a skill, and upload each ZIP. Works on every plan, Free included.
-3. Connect Gmail (and optionally Google Drive) in Claude's connectors.
+   Customize → Skills → + → Upload a skill, and upload the ZIP.
+3. Connect Gmail (and optionally Google Drive) in Claude's connectors. For bank matching, optionally
+   connect Monarch (`https://api.monarch.com/mcp`) or have a transactions export handy.
 4. Ask: **"Itemize my receipts from the last 90 days."**
 
 **Claude Code or Cowork (plugin):**
@@ -32,17 +43,17 @@ No accounts, no servers, no subscriptions. Your data stays wherever you choose t
 /plugin install itemized@itemized
 ```
 
-**Other assistants:** the skills use the open Agent Skills format (`SKILL.md`), so any tool that
-reads skills can load the folders in `skills/` directly.
+**Other assistants:** Itemized uses the open Agent Skills format (`SKILL.md`), so tools that read
+skills can load `skills/itemized/` directly.
 
-Claude will ask where to keep your Itemized folder the first time:
-- **Google Drive** if it's connected,
-- **a folder on your computer** if you use the Claude desktop app,
-- otherwise it builds the folder in the chat and gives it to you as a download.
+The first time, Claude asks where to keep your Itemized folder: Google Drive, a folder on your
+computer (desktop app), or a download. Then try:
+- "Match my receipts to my bank charges"
+- "Show me what I actually buy"
+- "Run a basket check"
+- "Set up a weekly receipt sync"
 
-Then try **"Run a basket check"**, and ask Claude to schedule a weekly sync.
-
-## What's in the folder
+## What's in your folder
 
 ```
 Itemized/
@@ -50,25 +61,40 @@ Itemized/
   receipts/inbox/          ← drop receipt photos here
   receipts.csv             ← one row per receipt (receipt_id = file name)
   line_items.csv           ← one row per item, linked by receipt_id
-  corrections.csv          ← your fixes; Claude applies them to future receipts
+  report.html              ← "What you actually buy", opens in any browser
+  matches.csv              ← each receipt's bank or card charge
+  unmatched-charges.csv    ← charges with no receipt yet
+  corrections.csv          ← your fixes; applied to future receipts
+  to-do.md                 ← anything missing detail, with the one step to complete it
+  imports/                 ← bank exports, Amazon order history
   itemized.json            ← settings
 ```
+
+A complete made-up example lives in [`examples/sample-folder/`](examples/sample-folder/).
 
 ## Repository layout
 
 ```
-skills/
-  itemize-receipts/   SKILL.md, references/ (classification + extraction rules), template/
-  basket-check/       SKILL.md
-examples/sample-folder/  made-up receipts showing what the output looks like
-.claude-plugin/          plugin and marketplace manifest for Claude Code / Cowork
-dist/                    ready-to-upload skill ZIPs
+skills/itemized/
+  SKILL.md                 the main instructions
+  references/              receipt classification and extraction rules, charge matching, report, basket check
+  scripts/                 match.py and report.py (Python standard library only)
+  template/                empty folder layout
+examples/                  sample folder, sample bank export, side-by-side comparison
+.claude-plugin/            plugin and marketplace manifest for Claude Code / Cowork
+dist/itemized.zip          ready-to-upload skill
 ```
+
+## Privacy
+
+Your receipts and spreadsheets stay wherever you put them. Itemized has no server and collects nothing.
+Your assistant reads your email and files only through the connectors you choose to turn on.
 
 ## Contributing
 
 Receipt formats are endless. If a store's receipts come out wrong, open an issue with the
-(redacted) receipt text and what you expected, or improve `references/extract.md` directly.
+(redacted) receipt text and what you expected, or improve `skills/itemized/references/extract.md`.
+Store-specific tips (Costco, ALDI, Walmart, Target, Kroger...) are especially welcome.
 
 ## License
 

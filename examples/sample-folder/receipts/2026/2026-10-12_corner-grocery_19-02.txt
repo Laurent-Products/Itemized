@@ -1,0 +1,9 @@
+CORNER GROCERY (sample receipt, not real)
+10/12/2026  10:41   Order 3982
+GV WHOLE MILK 1GAL          3.29
+BANANAS 2.10 LB @ 0.54/LB   1.13
+CHOBANI YOG 4/5.3OZ         4.99
+KS ORG EGGS 24CT            8.39
+SUBTOTAL                   17.80
+TAX                         1.22
+TOTAL                      19.02

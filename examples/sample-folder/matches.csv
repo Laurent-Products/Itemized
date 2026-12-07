@@ -1,0 +1,6 @@
+receipt_id,transaction_id,charge_date,charge_merchant,charge_amount,match_type,confidence,note
+2026-10-12_corner-grocery_19-02,row-2,2026-10-13,CORNER GROCERY #114,19.02,exact,high,
+2026-11-02_corner-grocery_23-79,row-5,2026-11-03,CORNER GROCERY #114,23.79,exact,high,
+2026-11-05_noodle-house_31-45,row-8,2026-11-07,TST* NOODLE HOUSE,36.20,tip_added,medium,charge is $4.75 more than the receipt; likely a tip added or changed after printing
+2026-11-04_amazon_41-17,row-6,2026-11-05,AMAZON MKTPL*AB12CD,26.18,split,medium,one of 2 charges that add up to the receipt total
+2026-11-04_amazon_41-17,row-7,2026-11-06,AMAZON MKTPL*EF34GH,14.99,split,medium,one of 2 charges that add up to the receipt total

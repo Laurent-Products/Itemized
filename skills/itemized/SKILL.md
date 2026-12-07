@@ -1,9 +1,9 @@
 ---
-name: itemize-receipts
-description: Find purchase receipts in Gmail (or photos the user shares), extract every line item, file each receipt with a clear name, and log it to receipts.csv and line_items.csv in the user's own Itemized folder. Use when the user asks to itemize, sync, log or organize receipts, or to track what they buy item by item.
+name: itemized
+description: Turn purchase receipts (from Gmail, photos or PDFs) into an item-by-item spending record in a folder the user owns, then optionally match receipts to bank, card, Monarch or Rocket Money charges, show a "what you actually buy" report with personal price changes, and compare the user's usual basket across stores. Use when the user asks to itemize, sync, log or organize receipts, track what they buy item by item, match receipts to transactions, see their spending or price changes, or run a basket or price check.
 ---
 
-# Itemize receipts
+# Itemized
 
 Turn receipts into a folder the user owns: one file per receipt, plus two spreadsheets
 that point back to those files. Nothing is stored anywhere except where the user chooses.
@@ -13,6 +13,19 @@ was spent but doesn't say on what (Amazon order emails, a mortgage "payment rece
 a bank alert), log the receipt with what is known — merchant, date, total — mark it
 `incomplete`, and write the one simple step that would complete it in `next_step`. Never skip
 a purchase because the detail is thin, and never guess the missing detail.
+
+## What to do for each request
+
+| The user asks to... | Do this |
+|---|---|
+| itemize, sync or log receipts (the default) | Steps 1 to 6 below, then offer the report |
+| match receipts to their bank, card, Monarch or Rocket Money charges | Step 1, then `references/match-transactions.md` |
+| see their spending, what they buy, or price changes | Step 1, then `references/report.md` |
+| compare prices, run a basket or price check | Step 1, then `references/basket-check.md` |
+
+Read a reference file only when its part is asked for. On a first run, finish steps 1 to 6 first,
+then build the report (`references/report.md`) so the user sees the payoff right away, and offer
+the charge matching if a bank or budgeting connector, or an export file, is available.
 
 ## 1. Find or choose the Itemized folder
 
@@ -136,9 +149,11 @@ If nothing is open, write "All caught up."
 
 ## 6. Report back
 
-Keep it short: how many receipts were added, the total spent (spending only) versus
-invested, saved or paid toward principal, anything marked
-still open in `to-do.md` (one line each), and where the folder is. Offer the basket check if there are 10+ receipts.
+Build or refresh the report (`references/report.md`), then keep the chat reply short: how many
+receipts were added, the total spent (spending only) versus invested, saved or paid toward
+principal, anything still open in `to-do.md` (one line each), and where the folder and
+`report.html` are. Offer charge matching (`references/match-transactions.md`) and, with 10+
+receipts, the basket check.
 
 ## Corrections
 

@@ -1,8 +1,3 @@
----
-name: basket-check
-description: Compare what the user actually pays for their most-bought items against current prices at other stores near them, using their Itemized folder (line_items.csv). Use when the user asks where they could buy their usual items cheaper, whether they're overpaying, or for a basket or price check.
----
-
 # Basket check
 
 Use the user's own purchase history to answer: "for the things I buy most, where is it cheaper?"
@@ -16,7 +11,7 @@ Use the user's own purchase history to answer: "for the things I buy most, where
   compare against the closest equivalent and say so.
 
 ## Steps
-1. Find the Itemized folder (see the itemize-receipts skill). Read `line_items.csv` and `receipts.csv`.
+1. Find the Itemized folder (see SKILL.md, step 1). Read `line_items.csv` and `receipts.csv`.
 2. Pick up to 20 items to check: the most frequently bought branded items with a known size,
    plus the items with the highest total spend. Group rows by brand + product_type + size.
    Use the most recent price paid and where.
