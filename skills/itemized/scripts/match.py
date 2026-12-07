@@ -9,7 +9,7 @@ optional id). Writes matches.csv and unmatched-charges.csv into the folder and p
 summary. Never edits receipts.csv. Standard library only.
 """
 import argparse, csv, difflib, itertools, json, os, re, sys
-from datetime import date, datetime
+from datetime import datetime
 
 DATE_COLS = ["date", "transaction date", "posted date", "post date", "original date"]
 AMOUNT_COLS = ["amount", "debit", "transaction amount"]
@@ -103,7 +103,15 @@ def load_charges(path):
     return out
 
 
+def safe_cell(v):
+    """Stop spreadsheet apps from running text as a formula (CSV injection)."""
+    v = "" if v is None else str(v)
+    return "'" + v if v[:1] in ("=", "+", "-", "@", "\t", "\r") else v
+
+
 def load_receipts(folder):
+    if not os.path.exists(os.path.join(folder, "receipts.csv")):
+        sys.exit(f"No receipts.csv in {folder}. Point --folder at the Itemized folder.")
     with open(os.path.join(folder, "receipts.csv"), newline="", encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
     out = []
@@ -189,8 +197,7 @@ def main():
             split[r["receipt_id"]] = found
             used_c.update(c["id"] for c in found)
 
-    rec_by_id = {r["receipt_id"]: r for r in receipts}
-    with open(os.path.join(args.folder, "matches.csv"), "w", newline="") as f:
+    with open(os.path.join(args.folder, "matches.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["receipt_id", "transaction_id", "charge_date", "charge_merchant", "charge_amount",
                     "match_type", "confidence", "note"])
@@ -201,24 +208,25 @@ def main():
                 note = f"charge is ${s['diff']:.2f} more than the receipt; likely a tip added or changed after printing"
             if amb:
                 note = (note + "; " if note else "") + "another charge also fits; confirm"
-            w.writerow([rid, cid, c["date"], c["merchant"], f"{c['amount']:.2f}", s["kind"], conf, note])
+            w.writerow([safe_cell(rid), safe_cell(cid), c["date"], safe_cell(c["merchant"]), f"{c['amount']:.2f}", s["kind"], conf, note])
         for rid, combo in split.items():
             for c in combo:
-                w.writerow([rid, c["id"], c["date"], c["merchant"], f"{c['amount']:.2f}", "split", "medium",
+                w.writerow([safe_cell(rid), safe_cell(c["id"]), c["date"], safe_cell(c["merchant"]), f"{c['amount']:.2f}", "split", "medium",
                             f"one of {len(combo)} charges that add up to the receipt total"])
         for r in receipts:
             if r["receipt_id"] not in matches and r["receipt_id"] not in split:
-                w.writerow([r["receipt_id"], "", "", "", "", "none", "", "no matching charge found"])
+                w.writerow([safe_cell(r["receipt_id"]), "", "", "", "", "none", "", "no matching charge found"])
 
+    unmatched = []
     if receipts:
         lo = min(r["date"] for r in receipts)
         hi = max(r["date"] for r in receipts)
-    unmatched = [c for c in charges if c["id"] not in used_c and receipts and lo <= c["date"] <= hi]
-    with open(os.path.join(args.folder, "unmatched-charges.csv"), "w", newline="") as f:
+        unmatched = [c for c in charges if c["id"] not in used_c and lo <= c["date"] <= hi]
+    with open(os.path.join(args.folder, "unmatched-charges.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["transaction_id", "date", "merchant", "amount", "category"])
         for c in sorted(unmatched, key=lambda c: -c["amount"]):
-            w.writerow([c["id"], c["date"], c["merchant"], f"{c['amount']:.2f}", c["category"]])
+            w.writerow([safe_cell(c["id"]), c["date"], safe_cell(c["merchant"]), f"{c['amount']:.2f}", safe_cell(c["category"])])
 
     conf_counts = {}
     for _, (_, _, conf, _) in matches.items():

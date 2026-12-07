@@ -11,6 +11,8 @@ import argparse, csv, html, json, os, re, statistics
 from collections import defaultdict
 from datetime import date
 
+# The page needs no scripts or outside requests, so block them outright.
+CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:"
 SPEND_TYPES = {"spending", "interest", "fee", "escrow", ""}
 TIER_LABELS = [("absolute_need", "Needs+"), ("standard_need", "Needs"), ("priority_want", "Wants+"), ("want", "Wants")]
 
@@ -63,6 +65,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--folder", required=True)
     folder = ap.parse_args().folder
+    if not os.path.exists(os.path.join(folder, "receipts.csv")):
+        raise SystemExit(f"No receipts.csv in {folder}. Point --folder at the Itemized folder.")
     receipts, items = read(folder, "receipts.csv"), read(folder, "line_items.csv")
     matches, unmatched = read(folder, "matches.csv"), read(folder, "unmatched-charges.csv")
     rec = {r["receipt_id"]: r for r in receipts}
@@ -154,8 +158,8 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{text-align:left;
         parts.append("<h2>What you buy most often</h2>" + table(["Item", "Times bought", "Total"], [(b["label"], b["count"], money(b["spend"])) for b in top_count]))
     if changes:
         rows = "".join(
-            f"<tr><td>{html.escape(l)}</td><td>{money(f[1])} <small>({f[0]}, {html.escape(f[2])})</small></td>"
-            f"<td>{money(z[1])} <small>({z[0]}, {html.escape(z[2])})</small></td>"
+            f"<tr><td>{html.escape(l)}</td><td>{money(f[1])} <small>({html.escape(f[0])}, {html.escape(f[2])})</small></td>"
+            f"<td>{money(z[1])} <small>({html.escape(z[0])}, {html.escape(z[2])})</small></td>"
             f"<td class='{'up' if p > 0 else 'down'}'>{p:+.1f}%</td></tr>" for l, f, z, p in changes[:15])
         parts.append("<h2>Your prices over time</h2><table><thead><tr><th>Item</th><th>First paid</th><th>Latest</th><th>Change</th></tr></thead><tbody>" + rows + "</tbody></table>")
     parts.append("<h2>Stores</h2>" + bars(sorted(by_store.items(), key=lambda x: -x[1])[:8], spend_total))
@@ -169,7 +173,11 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{text-align:left;
                      + table(["Receipt", "Next step"], [(r["receipt_id"], r.get("next_step", "")) for r in open_items[:10]]))
     parts.append(f"<p class='foot'>Made {date.today()} by Itemized, a free, open-source skill. Item spending excludes tax, tip and fees; receipt totals add to {money(receipt_spend_total)}. Everything stays in this folder.</p>")
 
-    doc = f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>What you actually buy</title><style>{css}</style></head><body>{''.join(parts)}</body></html>"
+    head = ("<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>"
+            "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+            f'<meta http-equiv="Content-Security-Policy" content="{CSP}">'
+            f"<title>What you actually buy</title><style>{css}</style></head>")
+    doc = head + "<body>" + "".join(parts) + "</body></html>"
     with open(os.path.join(folder, "report.html"), "w", encoding="utf-8") as f:
         f.write(doc)
     print(json.dumps(summary, indent=2))
