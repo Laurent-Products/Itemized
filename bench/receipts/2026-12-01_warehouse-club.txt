@@ -1,0 +1,11 @@
+WAREHOUSE CLUB #0451 (sample receipt, not real)
+12/01/2026 14:02   Member 000000
+E   1234567 KS ORG EGGS 24CT         8.99
+E   7654321 KS BUTTER 4LB           13.49
+    0000345 /7654321                 3.00-
+    2345678 BOUNTY PAPER TWL 12PK   21.99 A
+SUBTOTAL                            41.47
+TAX                                  1.98
+****  TOTAL                         43.45
+INSTANT SAVINGS                      3.00
+A = 9.0% TAX

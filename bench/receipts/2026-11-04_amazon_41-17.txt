@@ -1,0 +1,4 @@
+Amazon order confirmation (sample, not real)
+Order #111-0000000-0000000, placed Nov 4, 2026
+2 items: Household Supplies, Kitchen
+Grand Total: $41.17
