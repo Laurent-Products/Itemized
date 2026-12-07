@@ -1,0 +1,8 @@
+{
+  "name": "itemized",
+  "version": "0.1.0",
+  "description": "Find receipts, extract every line item into receipts.csv and line_items.csv, and compare your usual basket across stores.",
+  "author": { "name": "Eric Laurent" },
+  "license": "MIT",
+  "keywords": ["receipts", "budgeting", "personal-finance", "spending"]
+}

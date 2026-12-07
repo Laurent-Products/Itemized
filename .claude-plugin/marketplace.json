@@ -1,0 +1,17 @@
+{
+  "name": "itemized",
+  "owner": { "name": "Eric Laurent" },
+  "metadata": {
+    "description": "Free, open-source Claude skills that turn receipts into item-level spreadsheets you own."
+  },
+  "plugins": [
+    {
+      "name": "itemized",
+      "source": "./",
+      "description": "Find receipts, extract every line item into receipts.csv and line_items.csv, and compare your usual basket across stores.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": ["receipts", "budgeting", "personal-finance", "spending"]
+    }
+  ]
+}

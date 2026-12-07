@@ -1,0 +1,4 @@
+receipt_id,purchase_date,merchant,total,subtotal,tax,tip,delivery,fees,order_id,source,source_ref,file,added_at,status,next_step
+2026-11-02_corner-grocery_23-79,2026-11-02,Corner Grocery,23.79,22.28,1.51,,,,4471,photo,corner-grocery.jpg,receipts/2026/2026-11-02_corner-grocery_23-79.txt,2026-11-06,complete,
+2026-11-05_noodle-house_31-45,2026-11-05,Noodle House,31.45,27.50,2.20,1.75,,,Check #82,photo,noodle-house.jpg,receipts/2026/2026-11-05_noodle-house_31-45.txt,2026-11-06,complete,
+2026-11-04_amazon_41-17,2026-11-04,Amazon,41.17,,,,,,111-0000000-0000000,gmail,sample-message-id,receipts/2026/2026-11-04_amazon_41-17.txt,2026-11-06,incomplete,"Amazon doesn't email item details. Request your order history (Amazon → Account → Request your data → Your Orders), then save the file Amazon sends into this folder."

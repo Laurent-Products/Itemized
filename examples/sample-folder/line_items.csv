@@ -1,0 +1,9 @@
+receipt_id,line_no,raw_name,item_name,product_type,brand,category,qty,unit_price,line_total,size_amount,size_unit,pack_count,unit,money_type,tier,bucket,corrected
+2026-11-02_corner-grocery_23-79,1,GV WHOLE MILK 1GAL,Great Value Whole Milk,Milk,Great Value,Groceries,1,3.48,3.48,1,gal,1,each,spending,absolute_need,,
+2026-11-02_corner-grocery_23-79,2,BANANAS 2.31 LB @ 0.58/LB,Bananas,Bananas,,Groceries,2.31,0.58,1.34,,,1,lb,spending,absolute_need,,
+2026-11-02_corner-grocery_23-79,3,CHOBANI YOG 4/5.3OZ,Chobani Yogurt,Yogurt,Chobani,Groceries,1,5.49,5.49,5.3,oz,4,each,spending,absolute_need,,
+2026-11-02_corner-grocery_23-79,4,TIDE PODS 42CT,Tide Pods Laundry Detergent,Laundry Detergent,Tide,Household Essentials,1,11.97,11.97,42,ct,1,each,spending,standard_need,,
+2026-11-05_noodle-house_31-45,1,Pad Thai,Pad Thai,Restaurant Meal,,Dining & Coffee,1,13.50,13.50,,,1,each,spending,want,,
+2026-11-05_noodle-house_31-45,2,Green Curry,Green Curry,Restaurant Meal,,Dining & Coffee,1,14.00,14.00,,,1,each,spending,want,,
+2026-11-04_amazon_41-17,1,Household Supplies,Household Supplies,Household Supplies,,Household Essentials,1,,,,,1,each,spending,standard_need,,
+2026-11-04_amazon_41-17,2,Kitchen,Kitchen,Kitchen Supplies,,Home & Furniture,1,,,,,1,each,spending,want,,

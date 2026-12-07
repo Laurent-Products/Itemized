@@ -1,0 +1,10 @@
+CORNER GROCERY (sample receipt, not real)
+11/02/2026  14:12   Order 4471
+GV WHOLE MILK 1GAL          3.48
+BANANAS 2.31 LB @ 0.58/LB   1.34
+CHOBANI YOG 4/5.3OZ         5.49
+TIDE PODS 42CT             13.97
+SUBTOTAL                   24.28
+COUPON TIDE                -2.00
+TAX                         1.51
+TOTAL                      23.79

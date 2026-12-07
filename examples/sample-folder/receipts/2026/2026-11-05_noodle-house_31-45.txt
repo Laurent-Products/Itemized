@@ -1,0 +1,8 @@
+NOODLE HOUSE (sample receipt, not real)
+11/05/2026  Check #82
+Pad Thai                   13.50
+Green Curry                14.00
+Subtotal                   27.50
+Tax                         2.20
+Tip                         1.75
+Total                      31.45

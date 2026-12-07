@@ -1,0 +1,8 @@
+.DS_Store
+*.zip
+.env
+# personal data never belongs in this repo
+Itemized/
+receipts/
+!skills/itemize-receipts/template/receipts/
+!examples/sample-folder/receipts/
